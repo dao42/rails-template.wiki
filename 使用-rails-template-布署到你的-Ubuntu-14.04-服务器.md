@@ -58,10 +58,12 @@ $ ssh root@yourserverip
 $ git clone https://github.com/rbenv/rbenv.git ~/.rbenv
 $ git clone https://github.com/rbenv/ruby-build.git ~/.rbenv/plugins/ruby-build
 $ git clone https://github.com/andorchen/rbenv-china-mirror.git ~/.rbenv/plugins/rbenv-china-mirror`( 可选, 将下载切换至 ruby.taobao.org 速度会超快 )
+
 $ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
 $ echo 'eval "$(rbenv init -)"' >> ~/.bashrc
 $ echo 'source ~/.bashrc' >> ~/.bash_profile
 $ source ~/.bash_profile
+
 $ rbenv install 2.3.1
 $ rbenv global 2.3.1
 $ rbenv rehash
@@ -198,7 +200,7 @@ nginx 安装与配置
 
 在本地浏览器打开 `http://yourserverdomain` 来检查是否发布成功.
 
-#其他最佳实践
+# 其他最佳实践
 
 ## 服务器安全
 
