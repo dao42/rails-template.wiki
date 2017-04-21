@@ -19,7 +19,8 @@
 本地执行
 
 ```bash
-ssh root@yourserverip
+(本地命令)
+$ ssh root@yourserverip
 ```
 
 输入密码确保登录成功.
