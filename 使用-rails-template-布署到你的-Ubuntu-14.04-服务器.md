@@ -30,7 +30,7 @@ $ ssh root@yourserverip
 更新源, 并安装必需的用户.
 
 ```bash
-# apt-get update
+\# apt-get update
 ```
 
 ```bash
