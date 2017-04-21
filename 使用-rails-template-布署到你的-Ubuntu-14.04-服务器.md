@@ -29,24 +29,24 @@ $ ssh root@yourserverip
 
 更新源, 并安装必需的用户.
 
-```bash
+```
 # apt-get update
 ```
 
-```bash
+```
 # apt-get install -y git-core curl zlib1g-dev build-essential libssl-dev libreadline-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt1-dev libcurl4-openssl-dev python-software-properties libffi-dev imagemagick
 ```
 
 ## 创建新用户 ruby
 
-```bash
+```
 # adduser ruby ( 不要使用 useradd )
 ```
 随便输入一个复杂密码即可, 因为后续我们只使用 ruby 用户的 sshkey 登录方式.
 
 ## 在 ruby 用户下安装 rbenv + ruby 环境
 
-```bash
+```
 # su - ruby
 ```
 
@@ -54,7 +54,7 @@ $ ssh root@yourserverip
 
 以下是关键安装步骤
 
-```bash
+```
 $ git clone https://github.com/rbenv/rbenv.git ~/.rbenv
 $ git clone https://github.com/rbenv/ruby-build.git ~/.rbenv/plugins/ruby-build
 $ git clone https://github.com/andorchen/rbenv-china-mirror.git ~/.rbenv/plugins/rbenv-china-mirror`( 可选, 将下载切换至 ruby.taobao.org 速度会超快 )
@@ -69,13 +69,13 @@ $ rbenv rehash
 
 第二步,安装 rails 依赖 `gem` 和 `bundler`
 
-```bash
+```
 $ gem sources --add https://gems.ruby-china.org/ --remove https://rubygems.org/ ( 可选 )
 $ echo "gem: --no-document" > ~/.gemrc ( 可选 )
 $ gem update --system
 ```
 
-```bash
+```
 $ gem install bundler
 $ bundle config mirror.https://rubygems.org https://gems.ruby-china.org ( 可选 )
 ```
@@ -84,21 +84,21 @@ $ bundle config mirror.https://rubygems.org https://gems.ruby-china.org ( 可选
 
 准备发布目录
 
-```bash
+```
 # mkdir -p /data/www/
 # chown ruby:ruby /data/www
 ```
 
 准备无密码登录
 
-```bash
+```
 $ ssh-keygen
 $ vi ~/.ssh/authorized_keys ( 然后复制本机的 id_rsa.pub 内容写入. )
 ```
 
 新打开本地终端, 测试是否ok:
 
-```bash
+```
 (本地命令)
 $ ssh ruby@yourserverip
 ```
@@ -107,7 +107,7 @@ $ ssh ruby@yourserverip
 
 准备github clone 权限
 
-```bash
+```
 $ cat ~/.ssh/id_rsa.pub
 ```
 
@@ -115,7 +115,7 @@ $ cat ~/.ssh/id_rsa.pub
 
 测试方法:
 
-```bash
+```
 $ git clone xx.git
 ```
 
@@ -123,7 +123,7 @@ $ git clone xx.git
 
 准备 postgresql
 
-```bash
+```
 # apt-get install -y postgresql libpq-dev
 ```
 
@@ -133,19 +133,19 @@ postgresql user 设置
 
 然后重启 postgresql
 
-```bash
+```
 # service postgresql restart
 ```
 
 安装 redis
 
-```bash
+```
 # apt-get install redis-server
 ```
 
 安装 nodejs ( 用来编译 assets 使用 )
 
-```bash
+```
 # add-apt-repository ppa:chris-lea/node.js
 # apt-get update
 # apt-get install nodejs
@@ -155,7 +155,7 @@ postgresql user 设置
 
 根据提示, 到服务器修改对应的配置 `application.yml` 和 `database.yml`, 可以分别参考 `application.yml.example` 和 `database.yml.example`
 
-```bash
+```
 $ vi /data/www/xxx/shared/config/application.yml
 $ vi /data/www/xxx/shared/config/database.yml
 ```
@@ -166,14 +166,14 @@ $ vi /data/www/xxx/shared/config/database.yml
 
 发布任务往往第一次会失败, 为了方便调试和追踪, 可以先进行一次冒烟
 
-```bash
+```
 (本地)
 $ mina first_deploy
 ```
 
 如果一切顺利, 进入正式发布流程.
 
-```bash
+```
 $ mina deploy
 ```
 
@@ -183,7 +183,7 @@ $ mina deploy
 
 nginx 安装与配置
 
-```bash
+```
 # add-apt-repository ppa:nginx/stable
 # apt-get update
 # apt-get install nginx
@@ -192,7 +192,7 @@ nginx 安装与配置
 ```
 调整里面的 server_name 指向自己的域名
 
-```bash
+```
 # nginx -s reload
 ```
 
@@ -206,7 +206,7 @@ nginx 安装与配置
 
 ufw 配置, 打开 `22`, `80`, `443` 端口
 
-```bash
+```
 # ufw allow 22/tcp
 # ufw allow 80/tcp
 # ufw allow 443/tcp
@@ -224,7 +224,7 @@ ufw 配置, 打开 `22`, `80`, `443` 端口
 
 ## monit 监控
 
-```bash
+```
 # apt-get install monit
 # cp /data/www/xxx/current/config/monit.conf.example /etc/monit/conf.d/xxx.conf
 ```
@@ -236,12 +236,12 @@ ufw 配置, 打开 `22`, `80`, `443` 端口
 
 `rails-template` 默认集成了日志分割工具, 确保在长期运行过程中日志不会无限增加. 默认的配置逻辑是每天切一份, 保留最近七天的日志.
 
-```bash
+```
 # cp /data/www/xxx/current/config/logrotate.conf.example /etc/logrotate.d/xxx
 ```
 
 测试一下
-```bash
+```
 # logrotate -f /etc/logrotate.d/xxx
 ```
 
