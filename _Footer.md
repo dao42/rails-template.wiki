@@ -1,1 +1,1 @@
-80% team
+By 80% team
