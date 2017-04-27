@@ -255,6 +255,31 @@ ufw 配置, 打开 `22`, `80`, `443` 端口
 
 如果有安全问题, 请在配置中添加 `su ruby ruby`, 然后重试.
 
+## 连接数限制
+
+如果你的应用使用了 actioncable, 必须确保连接数支持限制打开. 使用
+
+```
+$ ulimit -Sn
+$ ulimit -Hn
+```
+
+来检查. 输出值都应该设置为 `65535`. 如果不是, 请修改 `limits.conf` 配置.
+
+```
+# vi /etc/security/limits.conf
+```
+
+添加以下内容
+
+```
+root soft nofile 65535
+root hard nofile 65535
+* soft nofile 65535
+* hard nofile 65535
+```
+然后使用上述命令再次检查输出结果, 确保成功.
+
 ## 异常通知
 
 > 待完善
