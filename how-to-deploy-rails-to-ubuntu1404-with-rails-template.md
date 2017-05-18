@@ -175,14 +175,13 @@ $ vi /data/www/xxx/shared/config/database.yml
 发布任务往往第一次会失败, 为了方便调试和追踪, 可以先进行一次冒烟
 
 ```
-(本地)
-$ mina first_deploy
+(本地)$ mina first_deploy
 ```
 
 如果一切顺利, 进入正式发布流程.
 
 ```
-$ mina deploy
+(本地)$ mina deploy
 ```
 
 发布成功后, 开始配置 nginx
