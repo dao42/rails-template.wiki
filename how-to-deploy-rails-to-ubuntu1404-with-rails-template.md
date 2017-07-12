@@ -281,7 +281,42 @@ root hard nofile 65535
 
 ## 异常通知
 
-> 待完善
+推荐使用 exception_notification + slack 做异常监控.
+
+参考代码如下:
+
+Gemfile 添加:
+
+```ruby
+gem 'exception_notification'
+gem 'slack-notifier'
+```
+
+执行: `bundle install`
+
+application.yml.example 添加:
+
+```yaml
+# exception notification
+EXCEPTION_SLACK_WEBHOOK: ''
+EXCEPTION_USERNAME: ''
+```
+
+config/environments/production.rb 中添加:
+
+```ruby
+  if ENV['EXCEPTION_SLACK_WEBHOOK'].present?
+    config.middleware.use ExceptionNotification::Rack,
+      :slack => {
+        :webhook_url => ENV['EXCEPTION_SLACK_WEBHOOK'],
+        :channel => "#exceptions",
+        :username => ENV['EXCEPTION_USERNAME'].presence || 'webhook',
+        :additional_parameters => {
+          :mrkdwn => true,
+        }
+      }
+  end
+```
 
 ## 数据备份
 
