@@ -318,6 +318,8 @@ config/environments/production.rb 中添加:
   end
 ```
 
+发布之前, 别忘了在线上的 shared/config/application.yml 中添加 EXCEPTION_SLACK_WEBHOOK 的配置信息. 之后就可以了.
+
 ## 数据备份
 
 > 待完善
