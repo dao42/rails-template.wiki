@@ -365,6 +365,11 @@ ssl_certificate_key /etc/nginx/sslkeys/yourdomain.com.key;
 ssl_dhparam  /etc/nginx/sslkeys/dhparam.pem;
 ```
 
+移除非 ssl 的配置
+```
+# rm /etc/nginx/conf.d/xxx.conf
+```
+
 ## 数据备份
 
 > 待完善
