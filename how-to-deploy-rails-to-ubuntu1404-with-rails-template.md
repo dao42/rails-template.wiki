@@ -322,7 +322,9 @@ config/environments/production.rb 中添加:
 
 ## HTTPS SSL 支持
 
-我们推荐使用 `let's encrypt` 来生成 ssl 证书, 用 acme.sh 命令来具体操作:
+我们推荐使用 `let's encrypt` 来生成 ssl 证书, 用 acme.sh 命令来具体操作.
+
+开始之前, 需要确保你的网站应用已经正常可以访问:  `http://yourdomain.com `, 这在生成证书时需要校验.
 
 安装:
 
@@ -358,7 +360,7 @@ source ~/.bashrc
 更新配置 `/etc/nginx/conf.d/xxx.ssl.conf`:
 
 ```
-server_name ad.seeapp.com;
+server_name yourdomain.com;
 
 ssl_certificate  /etc/nginx/sslkeys/yourdomain.com.key.pem;
 ssl_certificate_key /etc/nginx/sslkeys/yourdomain.com.key;
