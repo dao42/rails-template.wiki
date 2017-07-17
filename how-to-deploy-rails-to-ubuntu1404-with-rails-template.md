@@ -356,7 +356,10 @@ source ~/.bashrc
 ```
 
 更新配置 `/etc/nginx/conf.d/xxx.ssl.conf`:
+
 ```
+server_name ad.seeapp.com;
+
 ssl_certificate  /etc/nginx/sslkeys/yourdomain.com.key.pem;
 ssl_certificate_key /etc/nginx/sslkeys/yourdomain.com.key;
 ssl_dhparam  /etc/nginx/sslkeys/dhparam.pem;
