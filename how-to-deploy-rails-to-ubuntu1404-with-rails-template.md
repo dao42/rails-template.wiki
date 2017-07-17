@@ -355,6 +355,7 @@ source ~/.bashrc
 # cp /data/www/xxx/current/config/nginx.ssl.conf.example /etc/nginx/conf.d/xxx.ssl.conf
 ```
 
+更新配置 `/etc/nginx/conf.d/xxx.ssl.conf`:
 ```
 ssl_certificate  /etc/nginx/sslkeys/yourdomain.com.key.pem;
 ssl_certificate_key /etc/nginx/sslkeys/yourdomain.com.key;
