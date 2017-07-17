@@ -320,6 +320,47 @@ config/environments/production.rb 中添加:
 
 发布之前, 别忘了在线上的 shared/config/application.yml 中添加 EXCEPTION_SLACK_WEBHOOK 的配置信息. 之后就可以了.
 
+## HTTPS SSL 支持
+
+我们推荐使用 `let's encrypt` 来生成 ssl 证书, 用 acme.sh 命令来具体操作:
+
+安装:
+
+```
+# curl https://get.acme.sh | sh
+source ~/.bashrc
+```
+
+生成证书( 将示例域名和目录替换成实际项目的域名和目录 ):
+
+```
+# acme.sh --issue -d yourdomain.com -w /data/www/myapp/current/public
+```
+
+```
+# mkdir /etc/nginx/sslkeys
+```
+
+安装到 nginx 目录中( 将示例域名替换成实际域名 )
+```
+# acme.sh --installcert -d yourdomain.com --keypath /etc/nginx/sslkeys/yourdomain.com.key  --fullchainpath /etc/nginx/sslkeys/yourdomain.com.key.pem --reloadcmd "service nginx force-reload"
+```
+
+准备 dhparam( 安全协议 ):
+```
+# openssl dhparam -out /etc/nginx/sslkeys/dhparam.pem 2048
+```
+
+```
+# cp /data/www/current/current/config/nginx.ssl.example /etc/nginx/conf/myapp.conf
+```
+
+```
+ssl_certificate  /etc/nginx/sslkeys/yourdomain.com.key.pem;
+ssl_certificate_key /etc/nginx/sslkeys/yourdomain.com.key;
+ssl_dhparam  /etc/nginx/sslkeys/dhparam.pem;
+```
+
 ## 数据备份
 
 > 待完善
