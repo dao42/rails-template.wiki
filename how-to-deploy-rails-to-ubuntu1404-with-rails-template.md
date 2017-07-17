@@ -334,7 +334,7 @@ source ~/.bashrc
 生成证书( 将示例域名和目录替换成实际项目的域名和目录 ):
 
 ```
-# acme.sh --issue -d yourdomain.com -w /data/www/myapp/current/public
+# acme.sh --issue -d yourdomain.com -w /data/www/xxx/current/public
 ```
 
 ```
@@ -352,7 +352,7 @@ source ~/.bashrc
 ```
 
 ```
-# cp /data/www/current/current/config/nginx.ssl.example /etc/nginx/conf/myapp.conf
+# cp /data/www/xxx/current/config/nginx.ssl.conf.example /etc/nginx/conf.d/xxx.ssl.conf
 ```
 
 ```
