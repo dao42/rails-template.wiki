@@ -154,9 +154,8 @@ postgresql user 设置
 安装 nodejs ( 用来编译 assets 使用 )
 
 ```
-# add-apt-repository ppa:chris-lea/node.js
-# apt-get update
-# apt-get install nodejs
+# curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
+# apt-get install -y nodejs
 ```
 
 在本地的主机执行: `$ mina setup`
