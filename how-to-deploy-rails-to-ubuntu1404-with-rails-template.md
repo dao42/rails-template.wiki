@@ -369,4 +369,81 @@ ssl_dhparam  /etc/nginx/sslkeys/dhparam.pem;
 
 ## 数据备份
 
-> 待完善
+推荐使用 backup gem 来做数据备份, rails-template 已经准备好一份 backup.rb 的示例. 操作如下:
+
+```
+$ gem install backup
+$ backup generate:model --trigger xxx --archives --storages='local' --compressor='gzip'
+$ cp /data/www/xxx/config/backup.rb.example ~/Backup/models/xxx.rb
+$ backup perform --trigger xxx
+```
+
+这样已经将数据库与配置文件备份到 /data/www/backups 中了.
+
+在实际使用中, 我们需要设定自动备份, 以及云端备份( 例如又拍云 ), 那么操作如下:
+
+```
+$ gem install backup_upyun
+```
+
+
+覆盖原有 backup.rb 的脚本( 自行更新其中的字段 ):
+
+```ruby
+require 'backup_upyun'
+
+Model.new(:xxx, 'Description for xxx') do
+
+  database PostgreSQL do |db|
+    db.name               = "xxx_production"
+    db.username           = "postgres"
+    db.password           = "postgres"
+    db.host               = "localhost"
+    db.port               = 5432
+  end
+
+  archive :rails_config do |archive|
+    archive.add "/data/www/xxx/shared/config/application.yml"
+    archive.add "/data/www/xxx/shared/config/database.yml"
+  end
+
+  store_with "Upyun" do |upyun|
+    upyun.bucket   = "bucket name"
+    upyun.username = "operator"
+    upyun.password = "operator password"
+    upyun.host     = "http://v0.api.upyun.com"
+  end
+
+  compress_with Gzip
+end
+```
+
+安装 whenever 并设定配置:
+
+```
+$ gem install whenever
+```
+
+schedule.rb 配置如下:
+
+```ruby
+env :PATH, ENV['PATH']
+
+every 1.day, :at => '02:00' do
+  command "backup perform -t xxx"
+end
+```
+
+```
+$ cd ~/Backups
+$ mkdir config
+$ cp schedule.rb config/schedule.rb
+```
+
+生成 crontab 配置
+
+```
+$ whenever --update-crontab
+```
+
+使用 `backup perform -t xxx` 来检查是否备份成功.
