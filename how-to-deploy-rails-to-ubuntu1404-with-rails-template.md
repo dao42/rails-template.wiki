@@ -222,7 +222,32 @@ ufw 配置, 打开 `22`, `80`, `443` 端口
 
 ## cdn 配置
 
-> 待完善
+CDN 可以大大加速应用的访问速度, 使用一个 CDN 服务后( 例如又拍云或七牛云 ), 拿到回源后的CDN地址.
+
+在线上 application.yml 配置如下:
+
+```
+CDN: ''
+```
+
+添加以下代码到: config/environments/production.rb
+```
+if ENV['CDN'].present?
+  config.action_controller.asset_host = ENV['CDN']
+end
+```
+
+重新编译 assets
+
+```
+$ cd /data/www/xxx/current
+```
+
+```
+$ RAILS_ENV=production bundle exec rake assets:precompile
+```
+
+刷新页面, 检查静态资源是否正确显示, 即可.
 
 ## monit 监控
 
