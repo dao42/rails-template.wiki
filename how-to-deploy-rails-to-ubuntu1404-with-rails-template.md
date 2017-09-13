@@ -460,7 +460,7 @@ end
 ```
 
 ```
-$ cd ~/Backups
+$ cd ~/Backup
 $ mkdir config
 $ cp schedule.rb config/schedule.rb
 ```
