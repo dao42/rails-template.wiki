@@ -399,7 +399,7 @@ ssl_dhparam  /etc/nginx/sslkeys/dhparam.pem;
 ```
 $ gem install backup
 $ backup generate:model --trigger xxx --archives --storages='local' --compressor='gzip'
-$ cp /data/www/xxx/config/backup.rb.example ~/Backup/models/xxx.rb
+$ cp /data/www/xxx/current/config/backup.rb.example ~/Backup/models/xxx.rb
 $ backup perform --trigger xxx
 ```
 
