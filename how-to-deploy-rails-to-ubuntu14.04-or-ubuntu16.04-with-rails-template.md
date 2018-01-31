@@ -1,8 +1,8 @@
-# 使用 rails template 布署到你的 Ubuntu 14.04 服务器
+# 使用 rails template 布署到你的 Ubuntu 14.04 或者 Ubuntu 16.04 服务器
 
 `rails-template` 是一套全栈式的解决方案, 基于它的布署是非常快速, 安全的.
 
-Ubuntu14.04 LTS 是目前最稳定且常见的发布版本, 推荐使用. 如果是 ubuntu16.10 应该也是可以的, 但安装命令可能有所调整.
+Ubuntu14.04 LTS 是目前最稳定且常见的发布版本, 推荐使用. 如果是 Ubuntu 16.04 以上版本应该也是可以的, 但安装命令可能有所调整.
 
 以下基于 ubuntu 14.04 全新版本进行 rails 应用的发布的指导.
 
