@@ -70,8 +70,8 @@ $ echo 'eval "$(rbenv init -)"' >> ~/.bashrc
 $ echo 'source ~/.bashrc' >> ~/.bash_profile
 $ source ~/.bash_profile
 
-$ rbenv install 2.3.1
-$ rbenv global 2.3.1
+$ rbenv install 2.4.3
+$ rbenv global 2.4.3
 $ rbenv rehash
 ```
 
