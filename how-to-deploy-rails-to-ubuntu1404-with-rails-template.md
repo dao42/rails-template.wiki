@@ -78,7 +78,7 @@ $ rbenv rehash
 第二步,安装 rails 依赖 `gem` 和 `bundler`
 
 ```
-$ gem sources --add https://gems.ruby-china.org/ --remove https://rubygems.org/ ( 可选 )
+$ gem sources --add https://gems.ruby-china.com/ --remove https://rubygems.org/ ( 可选 )
 $ echo "gem: --no-document" > ~/.gemrc ( 可选 )
 $ gem update --system
 ```
