@@ -85,7 +85,7 @@ $ gem update --system
 
 ```
 $ gem install bundler
-$ bundle config mirror.https://rubygems.org https://gems.ruby-china.org ( 可选 )
+$ bundle config mirror.https://rubygems.org https://gems.ruby-china.com ( 可选 )
 ```
 
 ## mina & setup
