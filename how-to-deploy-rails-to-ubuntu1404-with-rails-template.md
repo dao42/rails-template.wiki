@@ -397,7 +397,7 @@ ssl_dhparam  /etc/nginx/sslkeys/dhparam.pem;
 推荐使用 backup gem 来做数据备份, rails-template 已经准备好一份 backup.rb 的示例. 操作如下:
 
 ```
-$ gem install backup
+$ gem install backup -v '5.0.0.beta2'
 $ backup generate:model --trigger xxx --archives --storages='local' --compressor='gzip'
 $ cp /data/www/xxx/current/config/backup.rb.example ~/Backup/models/xxx.rb
 $ backup perform --trigger xxx
