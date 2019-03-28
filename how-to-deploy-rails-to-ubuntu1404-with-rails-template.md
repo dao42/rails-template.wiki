@@ -405,43 +405,9 @@ $ backup perform --trigger xxx
 
 这样已经将数据库与配置文件备份到 /data/www/backups 中了.
 
-在实际使用中, 我们需要设定自动备份, 以及云端备份( 例如又拍云 ), 那么操作如下:
+在实际使用中, 我们需要设定自动备份, 以及云端备份( 建议使用 FTP 上传模式 ), 那么操作如下:
 
-```
-$ gem install backup_upyun
-```
-
-
-覆盖原有 backup.rb 的脚本( 自行更新其中的字段 ):
-
-```ruby
-require 'backup_upyun'
-
-Model.new(:xxx, 'Description for xxx') do
-
-  database PostgreSQL do |db|
-    db.name               = "xxx_production"
-    db.username           = "postgres"
-    db.password           = "postgres"
-    db.host               = "localhost"
-    db.port               = 5432
-  end
-
-  archive :rails_config do |archive|
-    archive.add "/data/www/xxx/shared/config/application.yml"
-    archive.add "/data/www/xxx/shared/config/database.yml"
-  end
-
-  store_with "Upyun" do |upyun|
-    upyun.bucket   = "bucket name"
-    upyun.username = "operator"
-    upyun.password = "operator password"
-    upyun.host     = "http://v0.api.upyun.com"
-  end
-
-  compress_with Gzip
-end
-```
+先注释 `~/Backup/models/xxx.rb` 中的 local 字段，打开 FTP 字段，调整其中的配置参数，然后往下看。
 
 安装 whenever 并设定配置:
 
