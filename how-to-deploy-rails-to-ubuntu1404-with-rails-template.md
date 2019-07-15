@@ -158,6 +158,13 @@ postgresql user 设置
 # apt-get install -y nodejs
 ```
 
+安装 yarn ( 用来编译 webpacker 使用 )
+
+```
+# curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add -
+# echo "deb https://dl.yarnpkg.com/debian/ stable main" | tee /etc/apt/sources.list.d/yarn.list
+```
+
 在本地的主机执行: `$ mina setup`
 
 根据提示, 到服务器修改对应的配置 `application.yml` 和 `database.yml`, 可以分别参考 `application.yml.example` 和 `database.yml.example`
