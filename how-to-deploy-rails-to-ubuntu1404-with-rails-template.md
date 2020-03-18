@@ -163,6 +163,7 @@ postgresql user 设置
 # echo "deb https://dl.yarnpkg.com/debian/ stable main" | tee /etc/apt/sources.list.d/yarn.list
 # apt-get update
 # apt-get install -y yarn
+$ yarn config set registry https://registry.npm.taobao.org ( 可选, 切换到 ruby 用户目录执行 )
 ```
 
 在本地的主机执行: `$ mina setup`
