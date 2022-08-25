@@ -152,7 +152,7 @@ postgresql user 设置
 安装 nodejs ( 用来编译 assets 使用 )
 
 ```
-# curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
+# curl -sL https://deb.nodesource.com/setup_14.x | sudo -E bash -
 # apt-get install -y nodejs
 ```
 
